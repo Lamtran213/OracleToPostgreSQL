@@ -12,7 +12,9 @@ from typing import Iterable, Sequence
 
 import oracledb  # pyright: ignore[reportMissingImports]
 
+# pyrefly: ignore[missing-import]
 from config import PostgresConfig, run_psql
+# pyrefly: ignore[missing-import]
 from schema import ColumnDef, TableSchema
 
 LAST_NAMES = (

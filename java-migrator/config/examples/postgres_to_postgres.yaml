@@ -1,0 +1,33 @@
+# Ví dụ 4: PostgreSQL -> PostgreSQL (cùng server khác bảng/schema hoặc sang server PostgreSQL khác)
+source:
+  type: postgres
+  host: ${PG_HOST:localhost}
+  port: ${PG_PORT:5432}
+  database: ${PG_DATABASE:postgres}
+  schema: ${PG_SCHEMA:public}
+  username: ${PG_USER:postgres}
+  password: ${PG_PASSWORD}
+  psql_path: ${PSQL_PATH:psql}
+
+target:
+  type: postgres
+  host: ${TARGET_PG_HOST:${PG_HOST:localhost}}
+  port: ${TARGET_PG_PORT:${PG_PORT:5432}}
+  database: ${TARGET_PG_DATABASE:${PG_DATABASE:postgres}}
+  schema: ${TARGET_PG_SCHEMA:${PG_SCHEMA:public}}
+  username: ${TARGET_PG_USER:${PG_USER:postgres}}
+  password: ${TARGET_PG_PASSWORD:${PG_PASSWORD}}
+  psql_path: ${PSQL_PATH:psql}
+
+options:
+  batch_size: 1000
+  auto_create_target_table: true
+  drop_target_if_exists: false
+  truncate_target: true
+  verify_row_count: true
+  stop_on_error: true
+
+tables:
+  - source_table: employees
+    target_table: employees_pg_copy
+    order_by: id

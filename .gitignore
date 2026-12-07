@@ -1,0 +1,23 @@
+# Secrets & local configs
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+exported_csv/
+
+# Java / Maven
+java-migrator/target/
+*.class
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.iml

@@ -1,0 +1,34 @@
+# Ví dụ 1: Oracle -> PostgreSQL
+source:
+  type: oracle
+  host: ${ORACLE_HOST:localhost}
+  port: ${ORACLE_PORT:1521}
+  database: ${ORACLE_SERVICE:FREEPDB1}
+  schema: ${ORACLE_SCHEMA:}
+  username: ${ORACLE_USER:system}
+  password: ${ORACLE_PASSWORD}
+
+target:
+  type: postgres
+  host: ${PG_HOST:localhost}
+  port: ${PG_PORT:5432}
+  database: ${PG_DATABASE:postgres}
+  schema: ${PG_SCHEMA:public}
+  username: ${PG_USER:postgres}
+  password: ${PG_PASSWORD}
+  psql_path: ${PSQL_PATH:psql}
+
+options:
+  batch_size: 1000
+  auto_create_target_table: true
+  drop_target_if_exists: false
+  truncate_target: true
+  verify_row_count: true
+  stop_on_error: true
+
+tables:
+  - source_table: EMPLOYEES
+    target_table: employees
+    order_by: id
+    type_overrides:
+      is_active: BOOLEAN

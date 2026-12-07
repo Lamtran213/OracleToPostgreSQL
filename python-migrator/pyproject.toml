@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "db-migrator"
+version = "1.0.0"
+description = "Generic config-driven database migrator supporting Oracle and PostgreSQL in any direction"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "oracledb>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "PyYAML>=6.0.0",
+]
+
+[project.scripts]
+db-migrator = "db_migrator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

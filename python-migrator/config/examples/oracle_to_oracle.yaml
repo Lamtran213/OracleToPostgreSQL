@@ -1,0 +1,31 @@
+# Ví dụ 3: Oracle -> Oracle (có thể cùng server khác tên bảng/schema hoặc sang server Oracle khác)
+source:
+  type: oracle
+  host: ${ORACLE_HOST:localhost}
+  port: ${ORACLE_PORT:1521}
+  database: ${ORACLE_SERVICE:FREEPDB1}
+  schema: ${ORACLE_SCHEMA:}
+  username: ${ORACLE_USER:system}
+  password: ${ORACLE_PASSWORD}
+
+target:
+  type: oracle
+  host: ${TARGET_ORACLE_HOST:${ORACLE_HOST:localhost}}
+  port: ${TARGET_ORACLE_PORT:${ORACLE_PORT:1521}}
+  database: ${TARGET_ORACLE_SERVICE:${ORACLE_SERVICE:FREEPDB1}}
+  schema: ${TARGET_ORACLE_SCHEMA:${ORACLE_SCHEMA:}}
+  username: ${TARGET_ORACLE_USER:${ORACLE_USER:system}}
+  password: ${TARGET_ORACLE_PASSWORD:${ORACLE_PASSWORD}}
+
+options:
+  batch_size: 1000
+  auto_create_target_table: true
+  drop_target_if_exists: false
+  truncate_target: true
+  verify_row_count: true
+  stop_on_error: true
+
+tables:
+  - source_table: EMPLOYEES
+    target_table: EMPLOYEES_ORA_COPY
+    order_by: id

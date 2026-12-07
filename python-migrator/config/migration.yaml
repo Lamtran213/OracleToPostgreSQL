@@ -1,0 +1,41 @@
+# Cấu hình mặc định: Oracle -> PostgreSQL
+# Mọi thông tin kết nối và danh sách bảng đều nằm ngoài code.
+
+source:
+  type: oracle
+  host: ${ORACLE_HOST:localhost}
+  port: ${ORACLE_PORT:1521}
+  database: ${ORACLE_SERVICE:FREEPDB1}
+  schema: ${ORACLE_SCHEMA:}
+  username: ${ORACLE_USER:system}
+  password: ${ORACLE_PASSWORD}
+
+target:
+  type: postgres
+  host: ${PG_HOST:localhost}
+  port: ${PG_PORT:5432}
+  database: ${PG_DATABASE:postgres}
+  schema: ${PG_SCHEMA:public}
+  username: ${PG_USER:postgres}
+  password: ${PG_PASSWORD}
+  psql_path: ${PSQL_PATH:psql}
+
+options:
+  batch_size: 1000
+  auto_create_target_table: true
+  drop_target_if_exists: false
+  truncate_target: true
+  verify_row_count: true
+  stop_on_error: true
+  # keep_csv_dir: ./exported_csv   # Bỏ comment nếu muốn giữ lại file CSV sau khi nạp
+
+tables:
+  - source_table: EMPLOYEES
+    target_table: employees
+    order_by: id
+    # where: "is_active = 1"                     # Tùy chọn lọc dữ liệu nguồn
+    # columns: [id, full_name, email, salary]    # Tùy chọn chỉ chuyển 1 số cột
+    # column_mapping:                            # Tùy chọn đổi tên cột ở DB đích
+    #   FULL_NAME: employee_name
+    type_overrides:                              # Tùy chọn ép kiểu đích cho cột cụ thể
+      is_active: BOOLEAN
